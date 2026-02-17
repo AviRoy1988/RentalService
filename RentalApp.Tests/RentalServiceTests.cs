@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Moq;
 using RentalApp.API.Models;
 using RentalApp.API.Models.DTO;
@@ -12,16 +13,19 @@ public class RentalServiceTests
 {
     private readonly Mock<IRentalRepository> _mockRepository;
     private readonly Mock<IPriceCalculator> _mockPriceCalculator;
+    private readonly Mock<ILogger<RentalService>> _mockLogger;
     private readonly RentalService _service;
 
     public RentalServiceTests()
     {
         _mockRepository = new Mock<IRentalRepository>();
         _mockPriceCalculator = new Mock<IPriceCalculator>();
+        _mockLogger = new Mock<ILogger<RentalService>>();
         _mockPriceCalculator.Setup(c => c.Category).Returns(CarCategory.SmallCar);
 
         var calculators = new List<IPriceCalculator> { _mockPriceCalculator.Object };
-        _service = new RentalService(_mockRepository.Object, calculators);
+        var priceCalculatorSelector = new PriceCalculatorSelector(calculators);
+        _service = new RentalService(_mockRepository.Object, priceCalculatorSelector, _mockLogger.Object);
     }
 
     [Fact]

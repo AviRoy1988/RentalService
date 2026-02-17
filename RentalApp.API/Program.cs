@@ -1,11 +1,23 @@
 using Microsoft.EntityFrameworkCore;
 using RentalApp.API.Data;
+using RentalApp.API.Middlewares;
 using RentalApp.API.Models;
 using RentalApp.API.Pricing;
 using RentalApp.API.Repositories;
 using RentalApp.API.Services;
+using Serilog;
+
+Log.Logger = new LoggerConfiguration()
+    .WriteTo.Console()
+    .CreateBootstrapLogger();
+
+Log.Information("Starting web application");
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Host.UseSerilog((context, services, configuration) => configuration
+    .ReadFrom.Configuration(context.Configuration)
+    .Enrich.FromLogContext());
 
 // Add services to the container.
 builder.Services.AddControllers();
@@ -22,6 +34,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IRentalRepository, RentalRepository>();
 builder.Services.AddScoped<IRentalService, RentalService>();
 builder.Services.AddScoped<IPriceCalculator, SmallCarPricingCalculator>();
+builder.Services.AddScoped<IPriceCalculator,CombiPriceCalculator>();
+builder.Services.AddScoped<IPriceCalculator, TruckPriceCalculator>();
 
 builder.Services.AddScoped<PriceCalculatorSelector>();
 
@@ -29,6 +43,9 @@ builder.Services.AddScoped<PriceCalculatorSelector>();
 
 var app = builder.Build();
 
+app.UseSerilogRequestLogging();
+
+app.UseMiddleware<GlobalExceptionMiddleware>();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -40,6 +57,19 @@ app.UseHttpsRedirection();
 
 app.MapControllers();
 
-app.Run();
+try
+{
+    Log.Information("Starting application");
+    app.Run();
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectedly");
+}
+finally
+{
+    Log.Information("Shutting down application");
+    Log.CloseAndFlush();
+}
 
 

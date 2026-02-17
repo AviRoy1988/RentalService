@@ -17,6 +17,8 @@ public class RentalController : ControllerBase
     }
 
     [HttpPost("pickup")]
+    [ProducesResponseType(typeof(RentalDto), StatusCodes.Status201Created)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<RentalDto>> RegisterPickup([FromBody] CarPickupRegisterRequest request)
     {
         try
@@ -31,6 +33,8 @@ public class RentalController : ControllerBase
     }
 
     [HttpGet("{bookingNumber}")]
+      [ProducesResponseType(typeof(RentalDto), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(object), StatusCodes.Status404NotFound)]
     public async Task<ActionResult<RentalDto>> GetRentalByBookingNumber(string bookingNumber)
     {
         try
@@ -55,7 +59,22 @@ public class RentalController : ControllerBase
     [ProducesResponseType(typeof(object), StatusCodes.Status400BadRequest)]
     public async Task<ActionResult<RentalDto>> RegisterReturn(string bookingNumber, [FromBody] CarReturnRegisterRequest request)
     {
-        var rental = await _rentalService.RegisterReturnAsync(bookingNumber, request);
-        return Ok(rental);
+        try
+        {
+             var rental = await _rentalService.RegisterReturnAsync(bookingNumber, request);
+             return Ok(rental);
+        }
+        catch (ArgumentException ex)
+        {
+            return BadRequest(new { message = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return NotFound(new { message = ex.Message });
+        }
+        catch (InvalidOperationException ex)
+        {            
+            return BadRequest(new { message = ex.Message });
+        }
     }
 }

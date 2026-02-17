@@ -135,3 +135,13 @@
 /Users/avijitroy/Documents/Test/rental-app/RentalApp.API/obj/Debug/net8.0/RentalApp.API.pdb
 /Users/avijitroy/Documents/Test/rental-app/RentalApp.API/obj/Debug/net8.0/RentalApp.API.genruntimeconfig.cache
 /Users/avijitroy/Documents/Test/rental-app/RentalApp.API/obj/Debug/net8.0/ref/RentalApp.API.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/obj/Debug/net8.0/RentalApp.API.sourcelink.json
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.AspNetCore.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Extensions.Hosting.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Extensions.Logging.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Formatting.Compact.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Settings.Configuration.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Sinks.Console.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Sinks.Debug.dll
+/Users/avijitroy/Documents/Test/rental-app/RentalApp.API/bin/Debug/net8.0/Serilog.Sinks.File.dll

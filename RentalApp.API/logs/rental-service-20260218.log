@@ -1,0 +1,7 @@
+2026-02-18 00:47:15.203 +01:00 [INF] Starting application
+2026-02-18 00:47:19.688 +01:00 [INF] Shutting down application
+2026-02-18 00:48:24.060 +01:00 [INF] Starting application
+2026-02-18 00:48:37.925 +01:00 [WRN] Failed to determine the https port for redirect.
+2026-02-18 00:48:38.129 +01:00 [INF] Registering pickup for car 567865 in category "Combi"
+2026-02-18 00:48:38.319 +01:00 [INF] HTTP POST /api/Rental/pickup responded 201 in 399.4683 ms
+2026-02-18 00:50:04.335 +01:00 [INF] Shutting down application

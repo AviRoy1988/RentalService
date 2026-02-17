@@ -8,12 +8,14 @@ namespace RentalApp.API.Services;
 public class RentalService: IRentalService
 {
     private readonly IRentalRepository _rentalRepository;
-    private readonly IEnumerable<IPriceCalculator> _priceCalculators;
+    private readonly PriceCalculatorSelector _priceCalculatorSelector;
+    private readonly ILogger<RentalService> _logger;
 
-    public RentalService(IRentalRepository rentalRepository, IEnumerable<IPriceCalculator> priceCalculators)
+    public RentalService(IRentalRepository rentalRepository, PriceCalculatorSelector priceCalculatorSelector, ILogger<RentalService> logger)
     {
         _rentalRepository = rentalRepository;
-        _priceCalculators = priceCalculators;
+        _priceCalculatorSelector = priceCalculatorSelector;
+        _logger = logger;
     }
 
     public Task DeleteRentalAsync(Guid bookingNumber)
@@ -51,6 +53,7 @@ public class RentalService: IRentalService
 
     public async Task<RentalDto> RegisterPickupAsync(CarPickupRegisterRequest request)
     {
+        _logger.LogInformation("Registering pickup for car {RegistrationNumber} in category {Category}", request.RegistrationNumber, request.Category);
         var rental = new Rental
         {
             BookingNumber = Guid.NewGuid(),
@@ -82,6 +85,11 @@ public class RentalService: IRentalService
         }
 
         var rental = await _rentalRepository.GetRentalByBookingNumberAsync(bookingGuid) ?? throw new KeyNotFoundException("Rental not found for the provided booking number");
+
+        if(rental.ReturnDate != null)
+        {
+            throw new InvalidOperationException("Return has already been registered for this rental");
+        }
 
         if(request.ReturnDate < rental.PickupDate)
         {
@@ -127,8 +135,7 @@ public class RentalService: IRentalService
             SocialSecurityNumber = rental.SocialSecurityNumber
         };
 
-        var calculator = _priceCalculators.FirstOrDefault(c => c.Category == rental.Category) ?? throw new InvalidOperationException("No price calculator found for the car category");
-
+        var calculator = _priceCalculatorSelector.GetPriceCalculator(rental.Category);
         return calculator.CalculatePrice(rentalDto);
     }
 }
