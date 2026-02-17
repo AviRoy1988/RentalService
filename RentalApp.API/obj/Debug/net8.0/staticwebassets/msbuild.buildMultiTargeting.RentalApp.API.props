@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="../build/RentalApp.API.props" />
+</Project>
